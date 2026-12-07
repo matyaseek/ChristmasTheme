@@ -1,0 +1,61 @@
+/* gif picker */ .contentW rapper_58b0l2,
+    /* activity center */ .contentWrapper_Z0Mo0M,
+    /* hmm i wonder*/ .user-profile-popout,
+    /* nitro promotion tooltip on home page*/ .tooltip_3_v8qp,
+    /* server tooltips */ .tooltip_ZDdyhE,
+    /* couldn't gather in a million years 😔 */ .reactionTooltip_5l5ajC,
+    /* alt emoji layer */ .wrapper_-sZhZn[role="dialog"],
+    /* profile dialogs v2+ */ .root__9c3be,
+    /* pinned message dialog */ .messagesPopoutWrap_6bgemo, /* fullscreen image modals */
+    /* most modal containers */ .container_dvN-MP, .root__KoJTP,
+    /* user area panel*/ .panels_pog62O,
+    /* vencord recovery modal and theme manager */ .vc-settings-modal,
+    /* message buttons */ .popover_DpHsW6,
+    /* search menu */ .container_cbVzxY, /* this is a little weird bc discord used a transparent color for the text? which is wierd discord is weird */
+    /* voicechat chat popup */ .chatTarget_FrbQJp.floating_FrbQJp,
+    /* channel hover over threads count */ .popout_j5xNzb,
+    /* ai summary bullshit */ .topicsDropdown_j9Vvzj,
+    /* game dialog*/ .container_RkOlfb,
+    /* inbox */ .container_uTMZTY,
+    /* listboxes */ [role="listbox"],
+    /* Streaming popup */ .popover_81IzEA {
+    backdrop-filter: blur(var(--blur-strength));
+}
+
+/*                           v  fix an issue with profile modals having the same properties on the wrapper for the close button, ig it also makes the entire snippet not work if they change the naming pattern of class hashes again  */
+.custom-user-profile-theme[class*="outer_"] { /* cool userprofiles */
+    background: transparent;
+    position: relative;
+    border-radius: var(--ProfileBorderRadius) !important; /* some "new" (im very late) discord thing overrides this */
+    &::before{ /* do floating border hack */
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: var(--custom-user-profile-theme-padding);
+        border-radius: inherit;
+        background: linear-gradient(var(--profile-gradient-primary-color),var(--profile-gradient-secondary-color));
+        -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+    }
+
+    > div[class*="inner_"] { /* override discord's properties                              v the only number modified, from 100 to 35 to make it more transparent*/
+        --profile-gradient-start: color-mix(in oklab,var(--profile-gradient-overlay-color) 35%,var(--profile-gradient-primary-color));
+        --profile-gradient-end: color-mix(in oklab,var(--profile-gradient-overlay-color) 35%,var(--profile-gradient-secondary-color));
+
+        /* border radius hack, x2 on padding cs normal math doesnt work ig, i think im stupid */
+        /* ok im stupid but apparently the padding is 2px and 32-2=28, setting border-radius: 28px; works but calculating it must happen like this and its 30 px not 28 so im confused on why this is right?? this makes no damn sense.*/
+        border-radius: calc(var(--ProfileBorderRadius) - var(--custom-user-profile-theme-padding)) !important;
+    }
+}
+
+.menu_M3qk4j:before, /* right click menu blur */
+    /* top bar */ .barBase_j9Vvzj:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backdrop-filter: blur(var(--blur-strength));
+}
