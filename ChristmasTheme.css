@@ -1,9 +1,4 @@
-/**
- * @name PurplePrune
- * @author computer-catt
- * @description A simple thorough theme
- * @version 0.1.5
- */
+
 
 @import url(https://raw.githubusercontent.com/Benzeel/Bennys-Css-Snippets/refs/heads/main/TransparentMessagebox.css);
 @import url(https://raw.githubusercontent.com/matyaseek/ChristmasTheme/refs/heads/main/base.css);
@@ -31,4 +26,3 @@
     --tm-enable: 1; /* 0 disables */
     --tm-blur: var(--blur-strength); /* configure blur here */
 }
-/* end PurplePrune config header */
