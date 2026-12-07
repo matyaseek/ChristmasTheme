@@ -1,0 +1,34 @@
+/**
+ * @name PurplePrune
+ * @author computer-catt
+ * @description A simple thorough theme
+ * @version 0.1.5
+ */
+
+@import url(https://raw.githubusercontent.com/Benzeel/Bennys-Css-Snippets/refs/heads/main/TransparentMessagebox.css);
+@import url(https://raw.githubusercontent.com/matyaseek/ChristmasTheme/refs/heads/main/base.css);
+@import url(https://raw.githubusercontent.com/matyaseek/ChristmasTheme/refs/heads/main/blur.css);
+
+/* PurplePrune config header */
+:root, .theme-dark {
+    /* Theme Background and its properties*/
+    --theme-background-image: url("https://github.com/matyaseek/ChristmasTheme/blob/main/Assets/Background.png") repeat-x center / auto 100% fixed;
+    /*--theme-background-image: none;*/
+
+    /* background tint*/
+    --window-tint: #0005;
+    
+    /* Use base theme to fully disable */
+    --blur-strength: 4px;
+
+    /* Unthemed popouts color*/
+    --ProfilePopoutTint: #0006;
+    
+    /* Profile border radius */
+    --ProfileBorderRadius: 32px;
+    
+    /* Transparent messagebox options */
+    --tm-enable: 1; /* 0 disables */
+    --tm-blur: var(--blur-strength); /* configure blur here */
+}
+/* end PurplePrune config header */
